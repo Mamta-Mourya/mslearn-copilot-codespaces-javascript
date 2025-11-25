@@ -122,4 +122,40 @@ a:hover {
 img.socialIcon {
   height: 30px;
   width: 30px;
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), filter 220ms, box-shadow 220ms;
+  transform-origin: center;
+  animation: socialFloat 4s ease-in-out infinite;
+  will-change: transform, filter;
+  filter: drop-shadow(0 8px 14px rgba(78,86,126,0.14));
+}
+
+img.socialIcon:hover,
+img.socialIcon:focus {
+  transform: scale(1.30) translateY(-10px) rotate(-8deg);
+  filter: drop-shadow(0 14px 24px rgba(78,86,126,0.22));
+  animation: socialBounce 480ms cubic-bezier(.2,.9,.2,1);
+}
+
+@keyframes socialFloat {
+  0%   { transform: translateY(0) scale(1); }
+  30%  { transform: translateY(-8px) scale(1.03); }
+  60%  { transform: translateY(-10px) scale(1.04); }
+  90%  { transform: translateY(-8px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes socialBounce {
+  0%   { transform: scale(1) translateY(0); }
+  25%  { transform: scale(1.35) translateY(-14px); }
+  55%  { transform: scale(0.94) translateY(4px); }
+  100% { transform: scale(1.30) translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.socialIcon {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
